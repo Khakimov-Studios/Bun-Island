@@ -1,0 +1,228 @@
+/*
+ * Corners are concentric: inner radius = outer radius - gap. See the sums in src/ui/widgets.ts.
+ * Anything with two round ends is a full capsule: its radius is half its height.
+ */
+.bi-body { color: #fff; font-family: "Adwaita Sans", "Inter", sans-serif; }
+.bi-shape { background-color: #000; }
+.bi-tray { background-color: #1c1c1e; }
+.bi-shadow { border-radius: 0 0 44px 44px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42); }
+.bi-glow { border-radius: 0 0 44px 44px; }
+
+/* ── Text ── */
+.bi-title { font-size: 13px; font-weight: 600; }
+.bi-heading { font-size: 16px; font-weight: 700; }
+.bi-meta { font-size: 11.5px; color: #98989f; font-feature-settings: "tnum"; }
+.bi-right { text-align: right; }
+.bi-row-title { font-size: 13px; }
+
+/* ── Closed: notch 16, gap 6, ring and cover 10 ── */
+.bi-compact { padding: 0 14px 0 6px; spacing: 9px; }
+.bi-compact.green { color: #30d158; }
+.bi-compact.red { color: #ff453a; }
+.bi-compact.asks { color: #ffb340; }
+.bi-time { margin-left: 14px; font-size: 13px; font-weight: 600; font-feature-settings: "tnum"; }
+.bi-hud-icon { margin-left: 4px; }
+.bi-hud-value { margin-left: 2px; text-align: right; }
+.bi-beats { spacing: 2px; margin-left: 14px; }
+.bi-beat { width: 3px; height: 14px; border-radius: 1.5px; background-color: #b8afff; }
+
+/* The dot of iOS: orange listens, green films, red records. */
+.bi-privacy { width: 7px; height: 7px; border-radius: 3.5px; background-color: #ff9f0a; }
+.bi-privacy.camera { background-color: #30d158; }
+.bi-privacy.recording { background-color: #ff453a; }
+
+/* ── Tabs: capsules of 22 ── */
+.bi-strip { padding: 0 22px 0 16px; spacing: 4px; }
+.bi-tab { width: 28px; height: 22px; border-radius: 11px; color: #7c7c83; transition-duration: 120ms; }
+.bi-tab:hover, .bi-tab:focus { color: #fff; background-color: #1c1c1e; }
+.bi-tab:checked { color: #fff; background-color: transparent; }
+.bi-thumb { width: 28px; height: 22px; border-radius: 11px; background-color: #2c2c2e; }
+
+/* ── Shared pieces ── */
+.bi-cover { background-color: #26233f; color: #c9c2ff; }
+
+.bi-bar { height: 4px; border-radius: 2px; background-color: #3a3a3d; margin-bottom: 5px; }
+.bi-bar.bi-hud-bar { margin-bottom: 0; }
+.bi-bar-fill { height: 4px; border-radius: 2px; background-color: #e6e6ea; }
+.bi-bar-fill.green { background-color: #30d158; }
+.bi-bar-fill.red { background-color: #ff453a; }
+
+.bi-buttons { spacing: 8px; }
+.bi-button { width: 40px; height: 40px; border-radius: 20px; background-color: #2c2c2e; color: #fff; transition-duration: 120ms; }
+.bi-button:hover, .bi-button:focus { background-color: #3a3a3d; }
+.bi-button:active { background-color: #4a4a4e; }
+.bi-flat { background-color: transparent; }
+.bi-button-done { background-color: #0a84ff; }
+.bi-button-done:hover, .bi-button-done:focus { background-color: #369aff; }
+.bi-button-done:active { background-color: #0070e0; }
+
+.bi-round { width: 40px; height: 40px; border-radius: 20px; background-color: #2c2c2e; color: #98989f; transition-duration: 120ms; }
+.bi-round:hover, .bi-round:focus { background-color: #3a3a3d; color: #fff; }
+.bi-round:checked { background-color: #fff; color: #000; }
+.bi-round.small { width: 32px; height: 32px; border-radius: 16px; margin-top: 8px; }
+
+/* Every page: 2 above the tray, 8 around it; the second number in each padding below is the gap within the tray. */
+
+/* ── Focus: ring and buttons 56 at gap 8; below them, while a session runs, −5 and +5 of 40 at gap 16 ── */
+.bi-page { padding: 2px 8px 8px 8px; }
+.bi-focus-top { height: 56px; padding: 8px; spacing: 14px; }
+.bi-focus-top .bi-button { width: 56px; height: 56px; border-radius: 28px; }
+.bi-focus-text { spacing: 1px; }
+.bi-focus-row { height: 40px; margin: 4px 16px 16px 16px; spacing: 16px; }
+.bi-adjust { font-size: 13.5px; font-weight: 700; color: #fff; }
+.bi-session-bar { margin: 3px 0 6px 0; }
+.bi-ring-number { font-size: 19px; font-weight: 700; }
+.bi-status-row { spacing: 6px; }
+.bi-meta-row { spacing: 16px; }
+.bi-dot { width: 6px; height: 6px; border-radius: 6px; background-color: #30d158; border: 3px solid #0c3417; }
+
+/* ── AI: the disc of 56 at gap 8, as in Focus; below it what was done before ── */
+.bi-ai-time { font-size: 19px; font-weight: 700; margin-right: 16px; font-feature-settings: "tnum"; }
+.bi-ai-top.asks .bi-heading { color: #ffb340; }
+/* A capsule of 56 that fills the round end of the tray. */
+.bi-ai-resume { height: 56px; border-radius: 28px; transition-duration: 120ms; }
+.bi-ai-resume-face { padding: 0 26px 0 22px; spacing: 10px; }
+.bi-ai-resume-text { font-size: 15px; font-weight: 700; }
+.bi-ai-resume.claude { background-color: #d97757; color: #fff; }
+.bi-ai-resume.claude:hover, .bi-ai-resume.claude:focus { background-color: #e58a6c; }
+.bi-ai-resume.claude:active { background-color: #c4623f; }
+.bi-ai-resume.opencode { background-color: #f0f0f4; color: #000; }
+.bi-ai-resume.opencode:hover, .bi-ai-resume.opencode:focus { background-color: #fff; }
+.bi-ai-resume.opencode:active { background-color: #c8c8ce; }
+.bi-ai-steps { margin: 4px 16px 14px 16px; }
+.bi-ai-step { padding: 0 8px 0 13px; spacing: 35px; }
+.bi-ai-step .bi-row-title { color: #d5d5da; }
+.bi-ai-step-icon { color: #98989f; }
+
+/* ── Music ── */
+.bi-music { padding: 14px 8px 24px 8px; }
+.bi-song-row { height: 64px; padding: 0 20px 0 12px; spacing: 8px; }
+.bi-song { margin-left: 4px; spacing: 2px; }
+.bi-track { margin: 0; }
+.bi-source { height: 32px; border-radius: 16px; margin-top: 8px; background-color: #2c2c2e; transition-duration: 120ms; }
+.bi-source:hover, .bi-source:focus { background-color: #3a3a3d; }
+.bi-source-content { padding: 0 12px 0 8px; spacing: 6px; }
+.bi-timeline { margin: 8px 20px 0 20px; height: 20px; }
+.bi-transport { height: 40px; margin: 4px 16px 0 16px; }
+
+/* ── Today ── */
+.bi-plan { padding: 12px 24px 24px 24px; }
+.bi-plan-header { height: 28px; padding: 0 12px; }
+.bi-row { padding: 0 6px 0 12px; spacing: 8px; }
+.bi-row-event { color: #b8afff; margin: 0 20px 0 13px; }
+.bi-mini { width: 22px; height: 22px; border-radius: 11px; color: #98989f; }
+.bi-mini:hover, .bi-mini:focus { color: #fff; background-color: #3a3a3d; }
+.bi-entry {
+  margin-top: 8px;
+  height: 24px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  font-size: 12.5px;
+  color: #fff;
+  background-color: #2c2c2e;
+  caret-color: #0a84ff;
+}
+.bi-entry:focus { background-color: #3a3a3d; box-shadow: none; }
+.bi-entry StLabel.hint-text { color: #8e8e95; }
+
+/* ── Weather: the disc of 56 at gap 8, as in Focus ── */
+.bi-weather { padding: 2px 8px 24px 8px; }
+.bi-sky { width: 56px; height: 56px; border-radius: 28px; background-color: #5b6472; color: #fff; }
+.bi-sky.clear { background-color: #f5a623; }
+.bi-sky.night { background-color: #4b4fa8; }
+.bi-sky.cloudy { background-color: #4a90d9; }
+.bi-sky.rain { background-color: #2f6fc4; }
+.bi-sky.snow { background-color: #7fb4dc; }
+.bi-sky.storm { background-color: #6b4fb3; }
+.bi-sky.alert { background-color: #e0453a; }
+.bi-sky-icon { color: #c7c7cf; }
+.bi-sky-icon.clear { color: #ffcc4d; }
+.bi-sky-icon.night { color: #b4b8ff; }
+.bi-sky-icon.cloudy, .bi-sky-icon.rain, .bi-sky-icon.snow { color: #7cc0ff; }
+.bi-sky-icon.storm { color: #c0a5ff; }
+.bi-sky-icon.alert { color: #ff6961; }
+.bi-weather-temp { font-size: 28px; font-weight: 600; margin-right: 16px; font-feature-settings: "tnum"; }
+.bi-hours { margin: 0 8px; padding: 2px 0 10px 0; }
+.bi-hour { spacing: 3px; }
+.bi-hour-temp { font-size: 13px; font-weight: 600; font-feature-settings: "tnum"; }
+.bi-air { height: 30px; margin: 0 16px 6px 16px; padding: 0 16px 0 8px; border-radius: 15px; background-color: #2c2c2e; spacing: 7px; }
+.bi-air-dot { width: 8px; height: 8px; border-radius: 4px; }
+.bi-air-badge { spacing: 5px; margin-left: 14px; }
+.bi-air-text { font-size: 12px; font-weight: 600; color: #c7c7cf; font-feature-settings: "tnum"; }
+.bi-days { margin: 0 24px; }
+.bi-day { spacing: 10px; }
+.bi-day-icon { color: #c7c7cf; }
+.bi-range { border-radius: 2px; background-color: #3a3a3d; }
+.bi-city { margin: 8px 16px 0 16px; }
+
+/* ── Clipboard: rows are capsules of 32 ── */
+.bi-clips { padding: 12px 24px 24px 24px; }
+.bi-clips-header { padding: 0 8px 0 12px; spacing: 8px; }
+.bi-clips-list { margin-top: 4px; }
+.bi-clip { border-radius: 16px; transition-duration: 120ms; }
+.bi-clip:hover, .bi-clip:focus { background-color: #2c2c2e; }
+.bi-clip:active { background-color: #3a3a3d; }
+.bi-clip-content { padding: 0 12px; spacing: 12px; }
+
+/* ── Controls: tiles and sliders are capsules of 56 at gap 8, the badge in a tile a circle of 40 at gap 8 ── */
+.bi-quick { padding: 10px 16px 16px 16px; spacing: 8px; }
+.bi-quick-row { spacing: 8px; }
+.bi-tile { border-radius: 28px; background-color: #2c2c2e; transition-duration: 120ms; }
+.bi-tile:hover, .bi-tile:focus { background-color: #363639; }
+.bi-gauge:hover { background-color: #2c2c2e; }
+.bi-tile-content { padding: 0 16px 0 8px; spacing: 11px; }
+.bi-tile-badge { width: 40px; height: 40px; border-radius: 20px; background-color: #48484c; color: #d5d5da; transition-duration: 180ms; }
+.bi-tile-badge.blue { background-color: #0a84ff; color: #fff; }
+.bi-tile-badge.purple { background-color: #8b5cf6; color: #fff; }
+.bi-tile-badge.orange { background-color: #f08c1a; color: #fff; }
+.bi-tile-badge.green { background-color: #30b452; color: #fff; }
+.bi-tile-badge.gray { background-color: #fff; color: #000; }
+.bi-level-icon { color: #fff; margin-left: 19px; }
+.bi-level-value { font-size: 12.5px; font-weight: 600; color: #fff; margin-right: 20px; font-feature-settings: "tnum"; }
+.bi-level-icon.dark, .bi-level-value.dark { color: #1c1c1e; }
+
+/* ── Settings: the picker is a capsule of 40 at gap 16; badges are circles, controls capsules of 22 ── */
+.bi-settings { padding: 18px 8px 22px 8px; spacing: 8px; }
+.bi-setting { padding: 0 20px; spacing: 11px; }
+.bi-badge { color: #fff; padding: 5px; border-radius: 12px; }
+.bi-badge.blue { background-color: #0a84ff; }
+.bi-badge.green { background-color: #30b452; }
+.bi-badge.teal { background-color: #2aa9b8; }
+.bi-badge.orange { background-color: #f08c1a; }
+.bi-badge.purple { background-color: #8b5cf6; }
+.bi-badge.red { background-color: #f0453a; }
+.bi-badge.gray { background-color: #77777f; }
+
+.bi-toggle { border-radius: 11px; background-color: #3a3a3d; transition-duration: 220ms; }
+.bi-toggle:checked { background-color: #30d158; }
+.bi-toggle:focus { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+.bi-knob { border-radius: 9px; background-color: #fff; }
+
+.bi-stepper { border-radius: 11px; background-color: #2c2c2e; }
+.bi-step { width: 24px; height: 22px; border-radius: 11px; color: #fff; }
+.bi-step:hover, .bi-step:focus { background-color: #48484c; }
+.bi-step-value { font-size: 12px; font-weight: 600; text-align: center; font-feature-settings: "tnum"; }
+
+.bi-segments { border-radius: 20px; background-color: #2c2c2e; }
+.bi-segment-thumb { border-radius: 18px; background-color: #55555a; }
+.bi-segment { font-size: 12px; font-weight: 600; color: #a8a8b0; border-radius: 20px; transition-duration: 150ms; }
+.bi-segment:hover, .bi-segment:focus, .bi-segment:checked { color: #fff; }
+
+.bi-swatches { spacing: 6px; }
+.bi-swatch { width: 18px; height: 18px; border-radius: 11px; border: 2px solid #1c1c1e; }
+.bi-swatch:checked { border-color: #fff; }
+.bi-swatch:focus { border-color: #98989f; }
+
+.bi-apps { spacing: 4px; }
+.bi-app { padding: 2px; border-radius: 8px; border: 1px solid transparent; }
+.bi-app:hover, .bi-app:focus { background-color: #3a3a3d; }
+.bi-app.blocked { border-color: #ff453a; background-color: #4a2020; }
+
+/* ── Splash: the same capsule as Focus; badge 56 at gap 8 ── */
+.bi-splash { padding: 0 16px 16px 10px; spacing: 18px; }
+.bi-splash-text { spacing: 1px; }
+.bi-splash-name { font-size: 17px; font-weight: 700; }
+.bi-splash-status { font-size: 12.5px; font-weight: 500; color: #98989f; }
+.bi-splash-percent { font-size: 19px; font-weight: 700; font-feature-settings: "tnum"; }
+.bi-splash-medal { font-size: 21px; font-weight: 700; font-feature-settings: "tnum"; }
