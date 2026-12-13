@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Bun Island
+Comment=Show the island at the top of the screen
+Comment[uz]=Ekran tepasidagi orolchani yoqish
+Exec=bun-island on
+Icon=bun-island
+Categories=Utility;GTK;
+Keywords=timer;focus;notch;music;
+OnlyShowIn=GNOME;
+StartupNotify=false
+Actions=off;
+
+[Desktop Action off]
+Name=Hide the island
+Name[uz]=Orolchani o'chirish
+Exec=bun-island off

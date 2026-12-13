@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bun Island
+Comment=Shows the island the first time you log in after installing it
+Exec=bun-island first-login
+Icon=bun-island
+OnlyShowIn=GNOME;
+NoDisplay=true
+X-GNOME-Autostart-Delay=2

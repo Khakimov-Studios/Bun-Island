@@ -1,0 +1,7 @@
+{
+  "uuid": "bun-island@aetherworld",
+  "name": "Bun Island",
+  "description": "A Dynamic Island for GNOME: a notch that knows what you are focusing on and what comes next.",
+  "shell-version": ["51"],
+  "version-name": "0.17.1"
+}
