@@ -228,6 +228,8 @@ export class Island {
     for (const timer of [this.closeTimer, this.activityTimer, this.splashTimer]) timer.clear();
     Main.layoutManager.disconnect(this.monitorsId);
     Main.panel.disconnect(this.panelId);
+    // Not removeChrome() first: that takes it off the stage while its animations still run, which Clutter warns of.
+    // Destroying it is enough, as GNOME stops tracking chrome that is destroyed.
     this.root.destroy();
   }
 
