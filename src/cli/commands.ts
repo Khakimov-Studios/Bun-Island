@@ -15,7 +15,7 @@ const HELP = `Bun Island
   bun-island done                                   finish the current session
   bun-island status                                 show the session and the plan
   bun-island show <name>                            play an animation: connect, disconnect, charging, low, party, unlock, wifi, caps, claude, opencode, asks
-  bun-island claude on|off|status                   show what Claude Code does in the island
+  bun-island claude on|off|status                   show what Claude Code does, and its usage limits, in the island
   bun-island opencode on|off|status                 the same for OpenCode
   bun-island clear                                  empty the plan`;
 

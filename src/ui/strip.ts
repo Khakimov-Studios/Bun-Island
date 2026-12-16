@@ -9,7 +9,7 @@ import { WIDTH, iconButton, label, row, setChecked, setText } from "./widgets";
 
 const TAB_PITCH = 32;
 
-export type PageName = "focus" | "music" | "plan" | "weather" | "quick" | "clips" | "system" | "ai" | "settings";
+export type PageName = "focus" | "music" | "plan" | "weather" | "quick" | "clips" | "system" | "ai" | "limits" | "settings";
 const TABS: [PageName, string, string][] = [
   ["focus", "alarm-symbolic", "Focus"],
   ["music", "audio-x-generic-symbolic", "Music"],
@@ -19,6 +19,7 @@ const TABS: [PageName, string, string][] = [
   ["clips", "edit-paste-symbolic", "Clipboard"],
   ["system", "power-profile-performance-symbolic", "System"],
   ["ai", "", "AI"],
+  ["limits", "", "Limits"],
   ["settings", "emblem-system-symbolic", "Settings"],
 ];
 
@@ -37,12 +38,14 @@ export class Strip {
   private readonly icon = new St.Icon({ icon_size: 14, y_align: Clutter.ActorAlign.CENTER });
   private readonly text = label("bi-meta");
 
-  constructor(private readonly s: number, aiIcon: Gio.Icon, goTo: (page: PageName) => void) {
+  /** `icons` stand in for the tabs that have no icon of their own. */
+  constructor(private readonly s: number, icons: Partial<Record<PageName, Gio.Icon>>, goTo: (page: PageName) => void) {
     const holder = new St.Widget({ layout_manager: new Clutter.FixedLayout(), y_align: Clutter.ActorAlign.CENTER });
     holder.add_child(this.thumb);
     this.tabs = TABS.map(([name, icon, title], i) => {
       const tab = iconButton("bi-tab", icon, title, () => goTo(name));
-      if (name === "ai") (tab.child as St.Icon).gicon = aiIcon;
+      const own = icons[name];
+      if (own) (tab.child as St.Icon).gicon = own;
       tab.x = i * TAB_PITCH * s;
       holder.add_child(tab);
       return tab;

@@ -27,7 +27,7 @@ Birinchi marta qayta kirish kerak, keyingi `bun run setup` lar darhol ishga tush
 
 ## Ishlatish
 
-Sichqonchani notch ustiga olib boring. To'qqizta sahifa bor:
+Sichqonchani notch ustiga olib boring. O'nta sahifa bor:
 
 - **Focus** – taymer, pauza, ✓ tugatish, `−5` va `+5 min`. Vaqt tugagach tanaffus boshlanadi.
 - **Musiqa** – Spotify, brauzer, VLC va boshqa MPRIS pleyerlar: qo'shiqni istalgan joyiga surish, aralashtirish, takrorlash, pleyerni
@@ -41,6 +41,8 @@ Sichqonchani notch ustiga olib boring. To'qqizta sahifa bor:
 - **Tizim** – protsessor va uning harorati, xotira, disk, tarmoq tezligi. Faqat sahifa ochiq paytda o'lchanadi.
 - **AI** – Claude Code yoki OpenCode hozir nima qilyapti, qancha vaqtdan beri va oxirgi qadamlari. Agent ishlayotganda notch
   shu sahifada ochiladi.
+- **Limitlar** – Claude Code va Codex limitlarining qancha qismi ishlatilgani: har biriga bitta halqa, 5 soatlik oyna, u qachon
+  yangilanishi va haftalik limit. 90% dan oshsa, halqa qizaradi.
 - **Sozlamalar** – taymer, Deep work, orolcha va ko'rinish sozlamalari.
 
 ### Deep work
@@ -66,6 +68,8 @@ bir kunlik o'rtachaga qaraydi va stansiyadan emas, CAMS modelidan olinadi.
 Ob-havo MET Norway (met.no) xizmatidan, GNOME'ning o'z kutubxonasi orqali, havo tozaligi esa Open-Meteo'dan olinadi: ularga faqat shahar koordinatasi yuboriladi,
 kompyuterning aniq joylashuvi so'ralmaydi. Nusxalangan matnlar faqat xotirada turadi, faylga yozilmaydi; parol
 menejerlari maxfiy deb belgilagan matnlar olinmaydi. Ikkalasini ham Settings → Extras'da o'chirish mumkin.
+Limitlar faqat shu kompyuterdagi fayllardan o'qiladi: Claude Code statusline'ga beradigan ma'lumot va Codex'ning session
+loglari. Hech qayerga hech narsa yuborilmaydi, login tokeni o'qilmaydi.
 
 ### Claude Code
 
@@ -76,6 +80,9 @@ bun-island claude on       # ulash; uzish: claude off, holati: claude status
 Claude Code ishlayotganda yopiq notch uning nima qilayotganini ko'rsatadi: `Read index.ts`, `Write Hello.tsx`, `Thinking…`.
 Ishini tugatsa yoki sizdan ruxsat kutsa, notch kattalashadi va ovoz chiqadi. Claude bo'sh yoki yopiq bo'lsa, notch
 odatdagi holatiga qaytadi. Fokus sessiyasi ketayotgan bo'lsa, o'ngda uning vaqti qoladi.
+
+Ulash Claude Code'ning statusline'ini ham sozlaydi: limitlarni Claude Code shu yerga beradi (faqat Pro va Max tariflarida).
+Avvalgi statusline'ingiz ko'rinishda qoladi, `claude off` esa uni qaytaradi. Codex uchun hech narsa qilish shart emas.
 
 Ulash `~/.claude/settings.json` ga hook'lar qo'shadi (eskisi yonida `settings.json.before-bun-island` bo'lib qoladi) va
 `bun-island` skill'ini o'rnatadi: Claude'ga "25 daqiqalik fokus boshla" deyish mumkin. Dasturni o'chirishdan oldin

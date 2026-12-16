@@ -1,6 +1,6 @@
 {
   "name": "bun-island",
-  "version": "0.17.1",
+  "version": "0.18.0",
   "description": "A Dynamic Island for GNOME",
   "private": true,
   "type": "module",

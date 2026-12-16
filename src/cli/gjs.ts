@@ -6,7 +6,8 @@ import System from "system";
 import { uuid } from "../../assets/metadata.json";
 import { BUS_NAME, INTERFACE, OBJECT_PATH } from "../dbus";
 import { fromClaude, fromOpenCode, type AgentEvent, type AgentName } from "../core/agents";
-import { CLAUDE_WAIT, HOOK, connect, disconnect, isConnected, skill } from "./claude";
+import { fromClaudeStatus } from "../core/limits";
+import { CLAUDE_STATUS, CLAUDE_WAIT, HOOK, connect, disconnect, earlierStatusLine, isConnected, skill } from "./claude";
 import { Failure, run } from "./commands";
 import { OPENCODE_EVENT, OPENCODE_HOOK, OPENCODE_WAIT, plugin } from "./opencode";
 
@@ -152,10 +153,31 @@ function waitForAnswer(event: AgentEvent): boolean {
  */
 const GO_ON = "The user paused you and has now pressed the Continue button in Bun Island: carry on with the interrupted task.";
 
+/** Read by the island: see src/services/limits.ts. */
+const limitsFile = (agent: string) => GLib.build_filenamev([GLib.get_user_state_dir(), "bun-island", "limits", `${agent}.json`]);
+
+/** Runs as Claude Code's status line, which is told the usage limits. Prints what the earlier status line prints. */
+function claudeStatus(hex: string | undefined): void {
+  const input = readInput();
+  try {
+    const limits = fromClaudeStatus(JSON.parse(input), Date.now());
+    if (limits) write(limitsFile("claude"), JSON.stringify(limits));
+  } catch {
+    // not JSON, or nowhere to write: the status line must still show
+  }
+  const command = earlierStatusLine(hex);
+  if (!command) return;
+  const flags = Gio.SubprocessFlags.STDIN_PIPE | Gio.SubprocessFlags.STDOUT_PIPE;
+  const shown = Gio.Subprocess.new(["sh", "-c", command], flags);
+  const [, out] = shown.communicate_utf8(input, null);
+  if (out) print(out.replace(/\n$/, ""));
+}
+
 const fromOpenCodeEnv = () => fromOpenCode(JSON.parse(GLib.getenv(OPENCODE_EVENT) ?? "null"));
 
 try {
   if (System.programArgs[0] === "first-login") firstLogin();
+  else if (System.programArgs[0] === CLAUDE_STATUS) claudeStatus(System.programArgs[1]);
   else if (System.programArgs[0] === HOOK) tellIsland(fromClaude(JSON.parse(readInput()), agentPid()));
   else if (System.programArgs[0] === OPENCODE_HOOK) tellIsland(fromOpenCodeEnv());
   else if (System.programArgs[0] === CLAUDE_WAIT || System.programArgs[0] === OPENCODE_WAIT) {

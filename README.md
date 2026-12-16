@@ -78,6 +78,14 @@ The last seven texts you copied, with colour codes shown in colour. Click one to
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top">
+
+### 📊 Usage limits
+How much of its **Claude Code** and **Codex** limits you have used, a ring for each: the five-hour window, when it resets, and the week. The ring turns red past 90%.
+
+</td>
+</tr>
+<tr>
 <td valign="top">
 <img src=".github/assets/weather.webp" alt="Weather page">
 
@@ -118,6 +126,8 @@ bun-island opencode on     # OpenCode 2
 
 Use `off` to disconnect and `status` to check. Restart the agent if it was already running.
 
+The **Limits** page needs nothing more for Codex: it reads the limits Codex writes into its own session logs. For Claude Code, `bun-island claude on` also sets its status line, which is where Claude Code tells the limits (Pro and Max plans only). A status line you had before keeps showing, and `off` gives it back.
+
 | | Claude Code | OpenCode |
 |---|---|---|
 | Connected through | hooks in `~/.claude/settings.json` (the old file is kept as a backup) | a plugin in `~/.config/opencode/plugins/` |
@@ -138,6 +148,7 @@ bun-island on | off
 - **Weather** sends only the coordinates of a city to [MET Norway](https://www.met.no/) and [Open-Meteo](https://open-meteo.com/). The city comes from your time zone, or you type one; your real location is never asked for.
 - **Clipboard** history stays in memory and is never written to a file. Texts that a password manager marks as secret are skipped.
 - **AI agents** talk to the island over the local D-Bus only.
+- **Usage limits** are read from files on this computer: what Claude Code gives its status line, and Codex's session logs. Nothing is sent anywhere, and no sign-in token is read.
 
 Weather and clipboard history can be switched off in Settings → Extras.
 

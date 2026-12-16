@@ -46,6 +46,10 @@ install -Dpm 0644 icon.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/b
 %config(noreplace) %{_sysconfdir}/xdg/autostart/bun-island-first-login.desktop
 
 %changelog
+* Wed Dec 16 2026 Bun Island <noreply@localhost> - 0.18.0-1
+- Add a Limits page with the usage limits of Claude Code and Codex
+- Fix the font of the island, which GNOME Shell refused as a list of fallbacks
+
 * Sun Dec 13 2026 Bun Island <noreply@localhost> - 0.17.1-1
 - Show air quality together with the weather
 

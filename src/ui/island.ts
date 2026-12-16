@@ -29,6 +29,7 @@ import { CLOSE, Focus, OPEN, SNAPPY, Spring, cascade, tuneMotion } from "./motio
 import { AiPage } from "./pages/ai";
 import { ClipsPage } from "./pages/clips";
 import { FocusPage } from "./pages/focus";
+import { LimitsPage } from "./pages/limits";
 import { MusicPage } from "./pages/music";
 import { PlanPage } from "./pages/plan";
 import { QuickPage } from "./pages/quick";
@@ -149,10 +150,12 @@ export class Island {
       }),
       system: new SystemPage(s),
       ai: new AiPage(agents, s, resize, resume),
+      limits: new LimitsPage(s),
       settings: new SettingsPage(controller, s, resize),
     };
 
-    this.strip = new Strip(s, new Gio.FileIcon({ file: assets.get_child("ai-symbolic.svg") }), (page) => this.goTo(page));
+    const icon = (name: string) => new Gio.FileIcon({ file: assets.get_child(name) });
+    this.strip = new Strip(s, { ai: icon("ai-symbolic.svg"), limits: icon("limits-symbolic.svg") }, (page) => this.goTo(page));
     this.strip.select(this.page, false);
     this.expanded = new St.Widget({ layout_manager: new Clutter.FixedLayout(), width: WIDTH * s, opacity: 0, visible: false });
     this.expanded.add_child(this.strip.actor);
