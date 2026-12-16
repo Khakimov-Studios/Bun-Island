@@ -2,7 +2,8 @@
  * Corners are concentric: inner radius = outer radius - gap. See the sums in src/ui/widgets.ts.
  * Anything with two round ends is a full capsule: its radius is half its height.
  */
-.bi-body { color: #fff; font-family: "Adwaita Sans", "Inter", sans-serif; }
+/* St reads one family only: a list of fallbacks is refused with a warning, and the font is lost. */
+.bi-body { color: #fff; font-family: "Adwaita Sans"; }
 .bi-shape { background-color: #000; }
 .bi-tray { background-color: #1c1c1e; }
 .bi-shadow { border-radius: 0 0 44px 44px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42); }
