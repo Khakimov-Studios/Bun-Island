@@ -19,6 +19,6 @@ export async function bundleExtension(folder: string): Promise<string> {
   } satisfies Partial<BuildConfig>;
   await Bun.build({ ...options, entrypoints: [join(root, "src/extension.ts"), join(root, "src/app.ts")] });
   await Bun.build({ ...options, entrypoints: [join(root, "src/cli/gjs.ts")], naming: "cli.js" });
-  await $`cp ${root}/assets/metadata.json ${root}/assets/stylesheet.css ${root}/assets/headphones.png ${root}/assets/ai-symbolic.svg ${folder}`;
+  await $`cp ${root}/assets/metadata.json ${root}/assets/stylesheet.css ${root}/assets/headphones.png ${root}/assets/ai-symbolic.svg ${root}/assets/limits-symbolic.svg ${folder}`;
   return id;
 }

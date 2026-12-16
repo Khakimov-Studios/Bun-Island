@@ -173,6 +173,13 @@
 .bi-tile:hover, .bi-tile:focus { background-color: #363639; }
 .bi-gauge:hover { background-color: #2c2c2e; }
 .bi-tile-content { padding: 0 16px 0 8px; spacing: 11px; }
+.bi-limit { padding: 0 18px 0 12px; spacing: 14px; }
+.bi-limit-text { spacing: 3px; }
+.bi-limit-title { spacing: 8px; padding-bottom: 1px; }
+.bi-limit-line { spacing: 7px; }
+.bi-limit-dot { width: 7px; height: 7px; border-radius: 4px; }
+.bi-limit-name { font-size: 11.5px; color: #c7c7cc; }
+.bi-limit-percent { font-size: 12.5px; font-weight: 700; color: #fff; font-feature-settings: "tnum"; }
 .bi-tile-badge { width: 40px; height: 40px; border-radius: 20px; background-color: #48484c; color: #d5d5da; transition-duration: 180ms; }
 .bi-tile-badge.blue { background-color: #0a84ff; color: #fff; }
 .bi-tile-badge.purple { background-color: #8b5cf6; color: #fff; }

@@ -1,4 +1,9 @@
-/** Connects Claude Code: hooks in its settings.json tell the island what it does, and a skill lets it use the island. */
+/**
+ * Connects Claude Code: hooks in its settings.json tell the island what it does, its status line tells it the usage
+ * limits, and a skill lets it use the island.
+ */
+
+import { fromHex, toHex } from "../core/limits";
 
 /** Claude Code waits for a hook unless it is told not to. The end of a tool may come late; the rest must stay in order. */
 const EVENTS: Record<string, { async?: boolean }> = {
@@ -16,6 +21,8 @@ const EVENTS: Record<string, { async?: boolean }> = {
 export const HOOK = "claude-hook";
 /** Runs beside the work and waits for the Continue button: a hook with asyncRewake wakes Claude Code by ending with 2. */
 export const CLAUDE_WAIT = "claude-wait";
+/** Run as the status line: saves the usage limits, then shows the status line that was there before, if any. */
+export const CLAUDE_STATUS = "claude-status";
 const DAY = 86_400;
 
 type Json = Record<string, unknown>;
@@ -37,11 +44,51 @@ export function connect(settings: Json, program: string): Json {
     if (event === "UserPromptSubmit") ours.push({ type: "command", command: wait, timeout: DAY, asyncRewake: true });
     hooks[event] = [...(Array.isArray(groups) ? groups : []), { hooks: ours }];
   }
-  return { ...clean, hooks };
+  return { ...clean, hooks, statusLine: statusLine(clean.statusLine, program) };
+}
+
+/** Ours, with the one it replaces inside, so that it still shows and comes back later. */
+function statusLine(before: unknown, program: string): Json {
+  const kept = isObject(before) ? before : {};
+  const inside = isObject(before) ? ` ${toHex(JSON.stringify(before))}` : "";
+  const command = `test -f ${quote(program)} && gjs -m ${quote(program)} ${CLAUDE_STATUS}${inside} 2>/dev/null || true`;
+  return { ...kept, type: "command", command };
+}
+
+/** The status line inside ours: undefined when there was none, null when this is not ours. */
+function ownStatusLine(value: unknown): Json | undefined | null {
+  if (!isObject(value) || typeof value.command !== "string") return null;
+  const match = new RegExp(` ${CLAUDE_STATUS}(?: ([0-9a-f]+))? `).exec(value.command);
+  if (!match) return null;
+  if (!match[1]) return undefined;
+  const before = fromHex(match[1]);
+  try {
+    const parsed: unknown = before === null ? null : JSON.parse(before);
+    return isObject(parsed) ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The status line command to run after ours, from its arguments. */
+export function earlierStatusLine(hex: string | undefined): string | null {
+  const before = hex ? fromHex(hex) : null;
+  try {
+    const parsed: unknown = before === null ? null : JSON.parse(before);
+    return isObject(parsed) && typeof parsed.command === "string" ? parsed.command : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Takes out only what connect() put in. */
 export function disconnect(settings: Json): Json {
+  const before = ownStatusLine(settings.statusLine);
+  if (before !== null) {
+    settings = { ...settings };
+    if (before) settings.statusLine = before;
+    else delete settings.statusLine;
+  }
   const { hooks } = settings;
   if (hooks === undefined) return settings;
   if (!isObject(hooks)) throw new Error('"hooks" is not an object');
